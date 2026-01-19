@@ -1,0 +1,189 @@
+---
+title: "R_POC_Adv"
+author: "Pradeep"
+date: "`r Sys.Date()`"
+output:
+  html_document:
+    df_print: paged
+---
+
+```{r setup, include=FALSE}
+
+```
+
+## R Markdown
+
+This is an R Markdown document. Markdown is a simple formatting syntax for authoring HTML, PDF, and MS Word documents. For more details on using R Markdown see <http://rmarkdown.rstudio.com>.
+
+When you click the **Knit** button a document will be generated that includes both content as well as the output of any embedded R code chunks within the document. You can embed an R code chunk like this:
+
+```{r cars, warning=FALSE}
+
+library(dplyr)
+library(openxlsx)
+#install.packages("ggplot2")
+
+#install.packages("ggthemes")
+
+library(ggplot2)
+library(ggthemes)
+#1)Create data frame "dfCountries", load countries population file in it.
+dfCountries=read.csv("Countries Population.csv")
+df1=dfCountries
+names(dfCountries)#check columns names
+
+#2)Sort countries according to their population in ascending and descending order
+sortpopulation=sort(dfCountries[["Total.Population.2017"]])
+sortpopulation
+sortpopulation=sort(dfCountries$"Total.Population.2017",decreasing = TRUE)
+
+#3)A vector of countries with population more than 10000000
+result=c(select(filter(dfCountries,Total.Population.2017>=1000000),Country.Name))
+result
+
+
+result = dfCountries %>% filter(Total.Population.2017 >= 1000000) %>% select(Country.Name)
+result
+
+#4)Create a dataframe "dfBigAndSmall" that has countries with population greater than 10M and less than 2M.
+dfBigAndSmall=filter(dfCountries,Total.Population.2017>=100000000 | Total.Population.2017 <= 20000000)
+dfBigAndSmall
+
+
+result = dfCountries %>% filter(Total.Population.2017 >= 100000000 | Total.Population.2017 <= 20000000)
+result
+
+
+#5)Create levels of income group from dataset "Countries region mapping" levels: Low, Lower mid, Upper mid, High
+Countriesregionmapping = read.xlsx("Countries Region Mapping.xlsx")
+df3=Countriesregionmapping
+
+
+low=filter(Countriesregionmapping,IncomeGroup=="Low income")
+low
+
+Countriesregionmapping$IncomeGroup <- factor(
+  Countriesregionmapping$IncomeGroup,
+  levels = c("Low income",
+             "Lower middle income",
+             "Upper middle income",
+             "High income"),
+  labels = c("Low", "Lower mid", "Upper mid", "High")
+)
+
+
+
+CountriesIndicator=read.csv("Countries Indicators.csv")
+df2=CountriesIndicator
+
+
+#6) Merge the 3 datasets attached into 1 dataframe : "dfCountryMaster"
+
+
+
+
+dfCountryMaster <- merge(
+  merge(df1, df2, by = "Country.Code", all = TRUE),
+  df3, by = "Country.Code", all = TRUE
+)
+
+dfCountryMaster <- dfCountryMaster[ , !grepl("^X", names(dfCountryMaster))]
+dfCountryMaster <- na.omit(dfCountryMaster)
+options(max.print = 99999)
+
+
+dfCountryMaster
+
+
+# 7. Summarize dfCountryMaster countries by region.
+summarise_region <- dfCountryMaster %>% group_by(Region) %>% summarise(country_count=n_distinct(Country.Name))
+summarise_region
+
+# 8. Summarize dfCountryMaster countries by region and income group.
+summarise_by_region_income <- dfCountryMaster %>%
+  group_by(Region, IncomeGroup) %>%
+  summarise(
+    country_count = n_distinct(Country.Name),
+  )
+
+print(summarise_by_region_income, n = Inf)
+
+#9Summarize dfCountryMaster countries by region. Result to have the following columns in it.
+df_summary <- dfCountryMaster %>%
+  group_by(Region) %>%
+  summarise(
+    number_of_countries = n_distinct(Country.Name),
+    total_population_millions = sum(Total.Population.2017, na.rm = TRUE),
+    avg_gdp_per_capita = mean(GDP.per.capita.2017, na.rm = TRUE),
+    countries_low_income = sum(IncomeGroup == "Low income", na.rm = TRUE),
+    median_gdp_per_capita = median(GDP.per.capita.2017, na.rm = TRUE),
+    min_under5_mortality = min(Under.5.Mortality.Rate.2017, na.rm = TRUE),
+    max_under5_mortality = max(Under.5.Mortality.Rate.2017, na.rm = TRUE),
+  )
+print(df_summary, n = Inf, width = Inf)
+
+
+
+# 10. Write the above result in csv.
+write.csv(df_summary, "summary.csv")
+print(df_summary, n = Inf, width = Inf)
+```
+
+## Including Plots
+
+You can also embed plots, for example:
+
+```{r pressure, echo=FALSE, warning=FALSE}
+
+#11.Histogram of gdp per capita
+dfCountryMaster$GDP.per.capita.2017 <- as.numeric(gsub(",", "", dfCountryMaster$GDP.per.capita.2017))
+
+
+pl <- ggplot(dfCountryMaster, aes(x=GDP.per.capita.2017))
+pl2 <- pl + xlab("GDP per Capita for 2017") + ggtitle("count v/s GDP per capita 2017")
+pl2 + geom_histogram(binwidth = 1000, color="red", fill="pink", alpha=0.4)
+
+#12)Plot of income group by region.
+
+
+ggplot(dfCountryMaster, aes(x = Region, fill = IncomeGroup)) +
+  geom_bar() +
+  xlab("Region") +
+  ylab("Number of Countries") +
+  ggtitle("Countries by Income Group and Region")+theme(axis.text.x = element_text(angle = 45, hjust = 1))
+
+#13)Plot of mortality rate under 5 by region
+
+
+ggplot(dfCountryMaster, aes(x = Region, y = Under.5.Mortality.Rate.2017)) +
+  geom_boxplot(fill = "lightblue", color = "darkblue", alpha = 0.6) +
+  xlab("Region") +
+  ylab("Under-5 Mortality Rate (2017)") +
+  ggtitle("Distribution of Under-5 Mortality Rate by Region") +
+  theme(axis.text.x = element_text(angle = 45, hjust = 1))
+
+
+#14)Scatter plot of mortality rate under 5 against GDP per capita.
+
+dfCountryMaster$GDP.per.capita.2017 <- as.numeric(gsub(",", "", dfCountryMaster$GDP.per.capita.2017))
+
+ggplot(dfCountryMaster, aes(x = GDP.per.capita.2017, y = Under.5.Mortality.Rate.2017)) +
+  geom_point(color = "blue", alpha = 0.6) +
+  xlab("GDP per Capita (2017)") +
+  ylab("Under-5 Mortality Rate (2017)") +
+  ggtitle("Under-5 Mortality Rate vs GDP per Capita")
+
+#15)Plot of mortality rate under 5 against GDP and region.
+
+ggplot(dfCountryMaster,
+       aes(x = GDP.per.capita.2017,
+           y = Under.5.Mortality.Rate.2017,
+           color = Region)) +
+  geom_point() +
+  xlab("GDP per Capita (2017)") +
+  ylab("Under-5 Mortality Rate (2017)") +
+  ggtitle("Under-5 Mortality vs GDP per Capita by Region")
+
+```
+
+Note that the `echo = FALSE` parameter was added to the code chunk to prevent printing of the R code that generated the plot.

@@ -1,0 +1,1680 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[
+]{article}
+\usepackage{xcolor}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\usepackage{framed}
+\definecolor{shadecolor}{RGB}{248,248,248}
+\newenvironment{Shaded}{\begin{snugshade}}{\end{snugshade}}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{0.94,0.16,0.16}{#1}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\BuiltInTok}[1]{#1}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{0.64,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\ImportTok}[1]{#1}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.81,0.36,0.00}{\textbf{#1}}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textit{#1}}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.81,0.36,0.00}{\textbf{#1}}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.00,0.00,0.00}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\usepackage{graphicx}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
+% Set default figure placement to htbp
+\def\fps@figure{htbp}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={R\_POC\_Adv},
+  pdfauthor={Pradeep},
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\title{R\_POC\_Adv}
+\author{Pradeep}
+\date{2026-01-19}
+
+\begin{document}
+\maketitle
+
+\subsection{R Markdown}\label{r-markdown}
+
+This is an R Markdown document. Markdown is a simple formatting syntax
+for authoring HTML, PDF, and MS Word documents. For more details on
+using R Markdown see \url{http://rmarkdown.rstudio.com}.
+
+When you click the \textbf{Knit} button a document will be generated
+that includes both content as well as the output of any embedded R code
+chunks within the document. You can embed an R code chunk like this:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{library}\NormalTok{(dplyr)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## 
+## Attaching package: 'dplyr'
+\end{verbatim}
+
+\begin{verbatim}
+## The following objects are masked from 'package:stats':
+## 
+##     filter, lag
+\end{verbatim}
+
+\begin{verbatim}
+## The following objects are masked from 'package:base':
+## 
+##     intersect, setdiff, setequal, union
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{library}\NormalTok{(openxlsx)}
+\CommentTok{\#install.packages("ggplot2")}
+
+\CommentTok{\#install.packages("ggthemes")}
+
+\FunctionTok{library}\NormalTok{(ggplot2)}
+\FunctionTok{library}\NormalTok{(ggthemes)}
+\CommentTok{\#1)Create data frame "dfCountries", load countries population file in it.}
+\NormalTok{dfCountries}\OtherTok{=}\FunctionTok{read.csv}\NormalTok{(}\StringTok{"Countries Population.csv"}\NormalTok{)}
+\NormalTok{df1}\OtherTok{=}\NormalTok{dfCountries}
+\FunctionTok{names}\NormalTok{(dfCountries)}\CommentTok{\#check columns names}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## [1] "Country.Name"          "Country.Code"          "Total.Population.2017"
+## [4] "X"                     "X.1"
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\#2)Sort countries according to their population in ascending and descending order}
+\NormalTok{sortpopulation}\OtherTok{=}\FunctionTok{sort}\NormalTok{(dfCountries[[}\StringTok{"Total.Population.2017"}\NormalTok{]])}
+\NormalTok{sortpopulation}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+##   [1]      11192      13649      21729      31196      32125      33400
+##   [7]      34571      35446      37922      38695      41109      49290
+##  [13]      53127      55144      55345      55641      56171      61559
+##  [19]      65441      73925      76965      84287      95843     102012
+##  [25]     105264     105544     107268     107825     108020     109897
+##  [31]     116398     161014     164229     165314     178844     196440
+##  [37]     204327     276244     280460     283007     285719     341284
+##  [43]     374681     395361     428697     436330     465292     546388
+##  [49]     563402     599449     611343     622471     622567     777859
+##  [55]     807610     813912     905502     956985    1179551    1264613
+##  [61]    1267689    1296311    1315480    1367254    1369125    1492584
+##  [67]    1830700    1861283    1940740    2025137    2066748    2083160
+##  [73]    2100568    2233339    2291661    2419188    2533794    2639211
+##  [79]    2827721    2873457    2890299    2930450    3000000    3075647
+##  [85]    3337177    3456750    3507017    3549750    3717100    4000000
+##  [91]    4098587    4125700    4136528    4420184    4636262    4659080
+##  [97]    4684777    4731906    4793900    4813608    4905769    5260750
+## [103]    5282223    5439892    5511303    5612253    5758075    5769603
+## [109]    6082357    6201500    6217581    6374616    6377853    6811297
+## [115]    6858160    7022268    7075991    7391700    7557212    7797694
+## [121]    8251162    8466017    8712400    8809212    8921343    9265067
+## [127]    9400145    9507875    9702353    9781127    9862429   10067744
+## [133]   10293718   10591323   10760421   10766998   10864245   10981229
+## [139]   11051600   11175692   11372068   11484636   11532127   12208407
+## [145]   12575714   12717176   14742523   14899994   15850567   16005373
+## [151]   16529904   16624858   16913503   17094130   17132854   18037646
+## [157]   18054726   18269868   18541980   18622104   19193382   19586539
+## [163]   21444000   21477348   24053727   24294750   24598933   25490965
+## [169]   25570895   28250420   28833629   29304998   29668834   29784193
+## [175]   31624264   31977065   32165485   32387200   32938213   35530081
+## [181]   35739580   36708083   37975841   38274618   40533330   41318142
+## [187]   42862958   44271041   44831159   46572028   49065615   49699862
+## [193]   51466201   53370609   56717156   57310019   60551416   66022273
+## [199]   67118648   69037513   80745020   81162788   81339988   82695000
+## [205]   95540800   97553151  104918090  104957438  126785797  129163276
+## [211]  144495044  164669751  190886311  197015955  209288278  263991379
+## [217]  325719178 1339180127 1386395000
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{sortpopulation}\OtherTok{=}\FunctionTok{sort}\NormalTok{(dfCountries}\SpecialCharTok{$}\StringTok{"Total.Population.2017"}\NormalTok{,}\AttributeTok{decreasing =} \ConstantTok{TRUE}\NormalTok{)}
+
+\CommentTok{\#3)A vector of countries with population more than 10000000}
+\NormalTok{result}\OtherTok{=}\FunctionTok{c}\NormalTok{(}\FunctionTok{select}\NormalTok{(}\FunctionTok{filter}\NormalTok{(dfCountries,Total.Population}\FloatTok{.2017}\SpecialCharTok{\textgreater{}=}\DecValTok{1000000}\NormalTok{),Country.Name))}
+\NormalTok{result}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## $Country.Name
+##   [1] "Afghanistan"                 "Albania"                    
+##   [3] "Algeria"                     "Angola"                     
+##   [5] "Argentina"                   "Armenia"                    
+##   [7] "Australia"                   "Austria"                    
+##   [9] "Azerbaijan"                  "Bahrain"                    
+##  [11] "Bangladesh"                  "Belarus"                    
+##  [13] "Belgium"                     "Benin"                      
+##  [15] "Bolivia"                     "Bosnia and Herzegovina"     
+##  [17] "Botswana"                    "Brazil"                     
+##  [19] "Bulgaria"                    "Burkina Faso"               
+##  [21] "Burundi"                     "Cambodia"                   
+##  [23] "Cameroon"                    "Canada"                     
+##  [25] "Central African Republic"    "Chad"                       
+##  [27] "Chile"                       "China"                      
+##  [29] "Colombia"                    "Congo, Dem. Rep."           
+##  [31] "Congo, Rep."                 "Costa Rica"                 
+##  [33] "Cote d'Ivoire"               "Croatia"                    
+##  [35] "Cuba"                        "Cyprus"                     
+##  [37] "Czech Republic"              "Denmark"                    
+##  [39] "Dominican Republic"          "Ecuador"                    
+##  [41] "Egypt, Arab Rep."            "El Salvador"                
+##  [43] "Equatorial Guinea"           "Estonia"                    
+##  [45] "Eswatini"                    "Ethiopia"                   
+##  [47] "Fake Country 1"              "Fake Country 2"             
+##  [49] "Finland"                     "France"                     
+##  [51] "Gabon"                       "Gambia, The"                
+##  [53] "Georgia"                     "Germany"                    
+##  [55] "Ghana"                       "Greece"                     
+##  [57] "Guatemala"                   "Guinea"                     
+##  [59] "Guinea-Bissau"               "Haiti"                      
+##  [61] "Honduras"                    "Hong Kong SAR, China"       
+##  [63] "Hungary"                     "India"                      
+##  [65] "Indonesia"                   "Iran, Islamic Rep."         
+##  [67] "Iraq"                        "Ireland"                    
+##  [69] "Israel"                      "Italy"                      
+##  [71] "Jamaica"                     "Japan"                      
+##  [73] "Jordan"                      "Kazakhstan"                 
+##  [75] "Kenya"                       "Korea, Dem. People’s Rep."  
+##  [77] "Korea, Rep."                 "Kosovo"                     
+##  [79] "Kuwait"                      "Kyrgyz Republic"            
+##  [81] "Lao PDR"                     "Latvia"                     
+##  [83] "Lebanon"                     "Lesotho"                    
+##  [85] "Liberia"                     "Libya"                      
+##  [87] "Lithuania"                   "Macedonia, FYR"             
+##  [89] "Madagascar"                  "Malawi"                     
+##  [91] "Malaysia"                    "Mali"                       
+##  [93] "Mauritania"                  "Mauritius"                  
+##  [95] "Mexico"                      "Moldova"                    
+##  [97] "Mongolia"                    "Morocco"                    
+##  [99] "Mozambique"                  "Myanmar"                    
+## [101] "Namibia"                     "Nepal"                      
+## [103] "Netherlands"                 "New Zealand"                
+## [105] "Nicaragua"                   "Niger"                      
+## [107] "Nigeria"                     "Norway"                     
+## [109] "Oman"                        "Pacific island small states"
+## [111] "Pakistan"                    "Panama"                     
+## [113] "Papua New Guinea"            "Paraguay"                   
+## [115] "Peru"                        "Philippines"                
+## [117] "Poland"                      "Portugal"                   
+## [119] "Puerto Rico"                 "Qatar"                      
+## [121] "Romania"                     "Russian Federation"         
+## [123] "Rwanda"                      "Saudi Arabia"               
+## [125] "Senegal"                     "Serbia"                     
+## [127] "Sierra Leone"                "Singapore"                  
+## [129] "Slovak Republic"             "Slovenia"                   
+## [131] "Somalia"                     "South Africa"               
+## [133] "South Sudan"                 "Spain"                      
+## [135] "Sri Lanka"                   "Sudan"                      
+## [137] "Sweden"                      "Switzerland"                
+## [139] "Syrian Arab Republic"        "Tajikistan"                 
+## [141] "Tanzania"                    "Thailand"                   
+## [143] "Timor-Leste"                 "Togo"                       
+## [145] "Trinidad and Tobago"         "Tunisia"                    
+## [147] "Turkey"                      "Turkmenistan"               
+## [149] "Uganda"                      "Ukraine"                    
+## [151] "United Arab Emirates"        "United Kingdom"             
+## [153] "United States"               "Uruguay"                    
+## [155] "Uzbekistan"                  "Venezuela, RB"              
+## [157] "Vietnam"                     "West Bank and Gaza"         
+## [159] "Yemen, Rep."                 "Zambia"                     
+## [161] "Zimbabwe"
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{result }\OtherTok{=}\NormalTok{ dfCountries }\SpecialCharTok{\%\textgreater{}\%} \FunctionTok{filter}\NormalTok{(Total.Population}\FloatTok{.2017} \SpecialCharTok{\textgreater{}=} \DecValTok{1000000}\NormalTok{) }\SpecialCharTok{\%\textgreater{}\%} \FunctionTok{select}\NormalTok{(Country.Name)}
+\NormalTok{result}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+##                    Country.Name
+## 1                   Afghanistan
+## 2                       Albania
+## 3                       Algeria
+## 4                        Angola
+## 5                     Argentina
+## 6                       Armenia
+## 7                     Australia
+## 8                       Austria
+## 9                    Azerbaijan
+## 10                      Bahrain
+## 11                   Bangladesh
+## 12                      Belarus
+## 13                      Belgium
+## 14                        Benin
+## 15                      Bolivia
+## 16       Bosnia and Herzegovina
+## 17                     Botswana
+## 18                       Brazil
+## 19                     Bulgaria
+## 20                 Burkina Faso
+## 21                      Burundi
+## 22                     Cambodia
+## 23                     Cameroon
+## 24                       Canada
+## 25     Central African Republic
+## 26                         Chad
+## 27                        Chile
+## 28                        China
+## 29                     Colombia
+## 30             Congo, Dem. Rep.
+## 31                  Congo, Rep.
+## 32                   Costa Rica
+## 33                Cote d'Ivoire
+## 34                      Croatia
+## 35                         Cuba
+## 36                       Cyprus
+## 37               Czech Republic
+## 38                      Denmark
+## 39           Dominican Republic
+## 40                      Ecuador
+## 41             Egypt, Arab Rep.
+## 42                  El Salvador
+## 43            Equatorial Guinea
+## 44                      Estonia
+## 45                     Eswatini
+## 46                     Ethiopia
+## 47               Fake Country 1
+## 48               Fake Country 2
+## 49                      Finland
+## 50                       France
+## 51                        Gabon
+## 52                  Gambia, The
+## 53                      Georgia
+## 54                      Germany
+## 55                        Ghana
+## 56                       Greece
+## 57                    Guatemala
+## 58                       Guinea
+## 59                Guinea-Bissau
+## 60                        Haiti
+## 61                     Honduras
+## 62         Hong Kong SAR, China
+## 63                      Hungary
+## 64                        India
+## 65                    Indonesia
+## 66           Iran, Islamic Rep.
+## 67                         Iraq
+## 68                      Ireland
+## 69                       Israel
+## 70                        Italy
+## 71                      Jamaica
+## 72                        Japan
+## 73                       Jordan
+## 74                   Kazakhstan
+## 75                        Kenya
+## 76    Korea, Dem. People’s Rep.
+## 77                  Korea, Rep.
+## 78                       Kosovo
+## 79                       Kuwait
+## 80              Kyrgyz Republic
+## 81                      Lao PDR
+## 82                       Latvia
+## 83                      Lebanon
+## 84                      Lesotho
+## 85                      Liberia
+## 86                        Libya
+## 87                    Lithuania
+## 88               Macedonia, FYR
+## 89                   Madagascar
+## 90                       Malawi
+## 91                     Malaysia
+## 92                         Mali
+## 93                   Mauritania
+## 94                    Mauritius
+## 95                       Mexico
+## 96                      Moldova
+## 97                     Mongolia
+## 98                      Morocco
+## 99                   Mozambique
+## 100                     Myanmar
+## 101                     Namibia
+## 102                       Nepal
+## 103                 Netherlands
+## 104                 New Zealand
+## 105                   Nicaragua
+## 106                       Niger
+## 107                     Nigeria
+## 108                      Norway
+## 109                        Oman
+## 110 Pacific island small states
+## 111                    Pakistan
+## 112                      Panama
+## 113            Papua New Guinea
+## 114                    Paraguay
+## 115                        Peru
+## 116                 Philippines
+## 117                      Poland
+## 118                    Portugal
+## 119                 Puerto Rico
+## 120                       Qatar
+## 121                     Romania
+## 122          Russian Federation
+## 123                      Rwanda
+## 124                Saudi Arabia
+## 125                     Senegal
+## 126                      Serbia
+## 127                Sierra Leone
+## 128                   Singapore
+## 129             Slovak Republic
+## 130                    Slovenia
+## 131                     Somalia
+## 132                South Africa
+## 133                 South Sudan
+## 134                       Spain
+## 135                   Sri Lanka
+## 136                       Sudan
+## 137                      Sweden
+## 138                 Switzerland
+## 139        Syrian Arab Republic
+## 140                  Tajikistan
+## 141                    Tanzania
+## 142                    Thailand
+## 143                 Timor-Leste
+## 144                        Togo
+## 145         Trinidad and Tobago
+## 146                     Tunisia
+## 147                      Turkey
+## 148                Turkmenistan
+## 149                      Uganda
+## 150                     Ukraine
+## 151        United Arab Emirates
+## 152              United Kingdom
+## 153               United States
+## 154                     Uruguay
+## 155                  Uzbekistan
+## 156               Venezuela, RB
+## 157                     Vietnam
+## 158          West Bank and Gaza
+## 159                 Yemen, Rep.
+## 160                      Zambia
+## 161                    Zimbabwe
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\#4)Create a dataframe "dfBigAndSmall" that has countries with population greater than 10M and less than 2M.}
+\NormalTok{dfBigAndSmall}\OtherTok{=}\FunctionTok{filter}\NormalTok{(dfCountries,Total.Population}\FloatTok{.2017}\SpecialCharTok{\textgreater{}=}\DecValTok{100000000} \SpecialCharTok{|}\NormalTok{ Total.Population}\FloatTok{.2017} \SpecialCharTok{\textless{}=} \DecValTok{20000000}\NormalTok{)}
+\NormalTok{dfBigAndSmall}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+##                       Country.Name Country.Code Total.Population.2017  X X.1
+## 1                          Albania          ALB               2873457 NA  NA
+## 2                   American Samoa          ASM                 55641 NA  NA
+## 3                          Andorra          AND                 76965 NA  NA
+## 4              Antigua and Barbuda          ATG                102012 NA  NA
+## 5                          Armenia          ARM               2930450 NA  NA
+## 6                            Aruba          ABW                105264 NA  NA
+## 7                          Austria          AUT               8809212 NA  NA
+## 8                       Azerbaijan          AZE               9862429 NA  NA
+## 9                     Bahamas, The          BHS                395361 NA  NA
+## 10                         Bahrain          BHR               1492584 NA  NA
+## 11                      Bangladesh          BGD             164669751 NA  NA
+## 12                        Barbados          BRB                285719 NA  NA
+## 13                         Belarus          BLR               9507875 NA  NA
+## 14                         Belgium          BEL              11372068 NA  NA
+## 15                          Belize          BLZ                374681 NA  NA
+## 16                           Benin          BEN              11175692 NA  NA
+## 17                         Bermuda          BMU                 65441 NA  NA
+## 18                          Bhutan          BTN                807610 NA  NA
+## 19                         Bolivia          BOL              11051600 NA  NA
+## 20          Bosnia and Herzegovina          BIH               3507017 NA  NA
+## 21                        Botswana          BWA               2291661 NA  NA
+## 22                          Brazil          BRA             209288278 NA  NA
+## 23          British Virgin Islands          VGB                 31196 NA  NA
+## 24               Brunei Darussalam          BRN                428697 NA  NA
+## 25                        Bulgaria          BGR               7075991 NA  NA
+## 26                    Burkina Faso          BFA              19193382 NA  NA
+## 27                         Burundi          BDI              10864245 NA  NA
+## 28                      Cabo Verde          CPV                546388 NA  NA
+## 29                        Cambodia          KHM              16005373 NA  NA
+## 30                  Cayman Islands          CYM                 61559 NA  NA
+## 31        Central African Republic          CAF               4659080 NA  NA
+## 32                            Chad          TCD              14899994 NA  NA
+## 33                 Channel Islands          CHI                165314 NA  NA
+## 34                           Chile          CHL              18054726 NA  NA
+## 35                           China          CHN            1386395000 NA  NA
+## 36                         Comoros          COM                813912 NA  NA
+## 37                     Congo, Rep.          COG               5260750 NA  NA
+## 38                      Costa Rica          CRI               4905769 NA  NA
+## 39                         Croatia          HRV               4125700 NA  NA
+## 40                            Cuba          CUB              11484636 NA  NA
+## 41                         Curacao          CUW                161014 NA  NA
+## 42                          Cyprus          CYP               1179551 NA  NA
+## 43                  Czech Republic          CZE              10591323 NA  NA
+## 44                         Denmark          DNK               5769603 NA  NA
+## 45                        Djibouti          DJI                956985 NA  NA
+## 46                        Dominica          DMA                 73925 NA  NA
+## 47              Dominican Republic          DOM              10766998 NA  NA
+## 48                         Ecuador          ECU              16624858 NA  NA
+## 49                     El Salvador          SLV               6377853 NA  NA
+## 50               Equatorial Guinea          GNQ               1267689 NA  NA
+## 51                         Estonia          EST               1315480 NA  NA
+## 52                        Eswatini          SWZ               1367254 NA  NA
+## 53                        Ethiopia          ETH             104957438 NA  NA
+## 54                  Fake Country 1          FC1               3000000 NA  NA
+## 55                  Fake Country 2          FC2               4000000 NA  NA
+## 56                   Faroe Islands          FRO                 49290 NA  NA
+## 57                            Fiji          FJI                905502 NA  NA
+## 58                         Finland          FIN               5511303 NA  NA
+## 59                French Polynesia          PYF                283007 NA  NA
+## 60                           Gabon          GAB               2025137 NA  NA
+## 61                     Gambia, The          GMB               2100568 NA  NA
+## 62                         Georgia          GEO               3717100 NA  NA
+## 63                       Gibraltar          GIB                 34571 NA  NA
+## 64                          Greece          GRC              10760421 NA  NA
+## 65                       Greenland          GRL                 56171 NA  NA
+## 66                         Grenada          GRD                107825 NA  NA
+## 67                            Guam          GUM                164229 NA  NA
+## 68                       Guatemala          GTM              16913503 NA  NA
+## 69                          Guinea          GIN              12717176 NA  NA
+## 70                   Guinea-Bissau          GNB               1861283 NA  NA
+## 71                          Guyana          GUY                777859 NA  NA
+## 72                           Haiti          HTI              10981229 NA  NA
+## 73                        Honduras          HND               9265067 NA  NA
+## 74            Hong Kong SAR, China          HKG               7391700 NA  NA
+## 75                         Hungary          HUN               9781127 NA  NA
+## 76                         Iceland          ISL                341284 NA  NA
+## 77                           India          IND            1339180127 NA  NA
+## 78                       Indonesia          IDN             263991379 NA  NA
+## 79                         Ireland          IRL               4813608 NA  NA
+## 80                     Isle of Man          IMN                 84287 NA  NA
+## 81                          Israel          ISR               8712400 NA  NA
+## 82                         Jamaica          JAM               2890299 NA  NA
+## 83                           Japan          JPN             126785797 NA  NA
+## 84                          Jordan          JOR               9702353 NA  NA
+## 85                      Kazakhstan          KAZ              18037646 NA  NA
+## 86                        Kiribati          KIR                116398 NA  NA
+## 87                          Kosovo          XKX               1830700 NA  NA
+## 88                          Kuwait          KWT               4136528 NA  NA
+## 89                 Kyrgyz Republic          KGZ               6201500 NA  NA
+## 90                         Lao PDR          LAO               6858160 NA  NA
+## 91                          Latvia          LVA               1940740 NA  NA
+## 92                         Lebanon          LBN               6082357 NA  NA
+## 93                         Lesotho          LSO               2233339 NA  NA
+## 94                         Liberia          LBR               4731906 NA  NA
+## 95                           Libya          LBY               6374616 NA  NA
+## 96                   Liechtenstein          LIE                 37922 NA  NA
+## 97                       Lithuania          LTU               2827721 NA  NA
+## 98                      Luxembourg          LUX                599449 NA  NA
+## 99                Macao SAR, China          MAC                622567 NA  NA
+## 100                 Macedonia, FYR          MKD               2083160 NA  NA
+## 101                         Malawi          MWI              18622104 NA  NA
+## 102                       Maldives          MDV                436330 NA  NA
+## 103                           Mali          MLI              18541980 NA  NA
+## 104                          Malta          MLT                465292 NA  NA
+## 105               Marshall Islands          MHL                 53127 NA  NA
+## 106                     Mauritania          MRT               4420184 NA  NA
+## 107                      Mauritius          MUS               1264613 NA  NA
+## 108                         Mexico          MEX             129163276 NA  NA
+## 109          Micronesia, Fed. Sts.          FSM                105544 NA  NA
+## 110                        Moldova          MDA               3549750 NA  NA
+## 111                         Monaco          MCO                 38695 NA  NA
+## 112                       Mongolia          MNG               3075647 NA  NA
+## 113                     Montenegro          MNE                622471 NA  NA
+## 114                        Namibia          NAM               2533794 NA  NA
+## 115                          Nauru          NRU                 13649 NA  NA
+## 116                    Netherlands          NLD              17132854 NA  NA
+## 117                  New Caledonia          NCL                280460 NA  NA
+## 118                    New Zealand          NZL               4793900 NA  NA
+## 119                      Nicaragua          NIC               6217581 NA  NA
+## 120                        Nigeria          NGA             190886311 NA  NA
+## 121       Northern Mariana Islands          MNP                 55144 NA  NA
+## 122                         Norway          NOR               5282223 NA  NA
+## 123                           Oman          OMN               4636262 NA  NA
+## 124    Pacific island small states          PSS               2419188 NA  NA
+## 125                       Pakistan          PAK             197015955 NA  NA
+## 126                          Palau          PLW                 21729 NA  NA
+## 127                         Panama          PAN               4098587 NA  NA
+## 128               Papua New Guinea          PNG               8251162 NA  NA
+## 129                       Paraguay          PRY               6811297 NA  NA
+## 130                    Philippines          PHL             104918090 NA  NA
+## 131                       Portugal          PRT              10293718 NA  NA
+## 132                    Puerto Rico          PRI               3337177 NA  NA
+## 133                          Qatar          QAT               2639211 NA  NA
+## 134                        Romania          ROU              19586539 NA  NA
+## 135             Russian Federation          RUS             144495044 NA  NA
+## 136                         Rwanda          RWA              12208407 NA  NA
+## 137                          Samoa          WSM                196440 NA  NA
+## 138                     San Marino          SMR                 33400 NA  NA
+## 139          Sao Tome and Principe          STP                204327 NA  NA
+## 140                        Senegal          SEN              15850567 NA  NA
+## 141                         Serbia          SRB               7022268 NA  NA
+## 142                     Seychelles          SYC                 95843 NA  NA
+## 143                   Sierra Leone          SLE               7557212 NA  NA
+## 144                      Singapore          SGP               5612253 NA  NA
+## 145      Sint Maarten (Dutch part)          SXM                 41109 NA  NA
+## 146                Slovak Republic          SVK               5439892 NA  NA
+## 147                       Slovenia          SVN               2066748 NA  NA
+## 148                Solomon Islands          SLB                611343 NA  NA
+## 149                        Somalia          SOM              14742523 NA  NA
+## 150                    South Sudan          SSD              12575714 NA  NA
+## 151            St. Kitts and Nevis          KNA                 55345 NA  NA
+## 152                      St. Lucia          LCA                178844 NA  NA
+## 153       St. Martin (French part)          MAF                 32125 NA  NA
+## 154 St. Vincent and the Grenadines          VCT                109897 NA  NA
+## 155                       Suriname          SUR                563402 NA  NA
+## 156                         Sweden          SWE              10067744 NA  NA
+## 157                    Switzerland          CHE               8466017 NA  NA
+## 158           Syrian Arab Republic          SYR              18269868 NA  NA
+## 159                     Tajikistan          TJK               8921343 NA  NA
+## 160                    Timor-Leste          TLS               1296311 NA  NA
+## 161                           Togo          TGO               7797694 NA  NA
+## 162                          Tonga          TON                108020 NA  NA
+## 163            Trinidad and Tobago          TTO               1369125 NA  NA
+## 164                        Tunisia          TUN              11532127 NA  NA
+## 165                   Turkmenistan          TKM               5758075 NA  NA
+## 166       Turks and Caicos Islands          TCA                 35446 NA  NA
+## 167                         Tuvalu          TUV                 11192 NA  NA
+## 168           United Arab Emirates          ARE               9400145 NA  NA
+## 169                  United States          USA             325719178 NA  NA
+## 170                        Uruguay          URY               3456750 NA  NA
+## 171                        Vanuatu          VUT                276244 NA  NA
+## 172          Virgin Islands (U.S.)          VIR                107268 NA  NA
+## 173             West Bank and Gaza          PSE               4684777 NA  NA
+## 174                         Zambia          ZMB              17094130 NA  NA
+## 175                       Zimbabwe          ZWE              16529904 NA  NA
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{result }\OtherTok{=}\NormalTok{ dfCountries }\SpecialCharTok{\%\textgreater{}\%} \FunctionTok{filter}\NormalTok{(Total.Population}\FloatTok{.2017} \SpecialCharTok{\textgreater{}=} \DecValTok{100000000} \SpecialCharTok{|}\NormalTok{ Total.Population}\FloatTok{.2017} \SpecialCharTok{\textless{}=} \DecValTok{20000000}\NormalTok{)}
+\NormalTok{result}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+##                       Country.Name Country.Code Total.Population.2017  X X.1
+## 1                          Albania          ALB               2873457 NA  NA
+## 2                   American Samoa          ASM                 55641 NA  NA
+## 3                          Andorra          AND                 76965 NA  NA
+## 4              Antigua and Barbuda          ATG                102012 NA  NA
+## 5                          Armenia          ARM               2930450 NA  NA
+## 6                            Aruba          ABW                105264 NA  NA
+## 7                          Austria          AUT               8809212 NA  NA
+## 8                       Azerbaijan          AZE               9862429 NA  NA
+## 9                     Bahamas, The          BHS                395361 NA  NA
+## 10                         Bahrain          BHR               1492584 NA  NA
+## 11                      Bangladesh          BGD             164669751 NA  NA
+## 12                        Barbados          BRB                285719 NA  NA
+## 13                         Belarus          BLR               9507875 NA  NA
+## 14                         Belgium          BEL              11372068 NA  NA
+## 15                          Belize          BLZ                374681 NA  NA
+## 16                           Benin          BEN              11175692 NA  NA
+## 17                         Bermuda          BMU                 65441 NA  NA
+## 18                          Bhutan          BTN                807610 NA  NA
+## 19                         Bolivia          BOL              11051600 NA  NA
+## 20          Bosnia and Herzegovina          BIH               3507017 NA  NA
+## 21                        Botswana          BWA               2291661 NA  NA
+## 22                          Brazil          BRA             209288278 NA  NA
+## 23          British Virgin Islands          VGB                 31196 NA  NA
+## 24               Brunei Darussalam          BRN                428697 NA  NA
+## 25                        Bulgaria          BGR               7075991 NA  NA
+## 26                    Burkina Faso          BFA              19193382 NA  NA
+## 27                         Burundi          BDI              10864245 NA  NA
+## 28                      Cabo Verde          CPV                546388 NA  NA
+## 29                        Cambodia          KHM              16005373 NA  NA
+## 30                  Cayman Islands          CYM                 61559 NA  NA
+## 31        Central African Republic          CAF               4659080 NA  NA
+## 32                            Chad          TCD              14899994 NA  NA
+## 33                 Channel Islands          CHI                165314 NA  NA
+## 34                           Chile          CHL              18054726 NA  NA
+## 35                           China          CHN            1386395000 NA  NA
+## 36                         Comoros          COM                813912 NA  NA
+## 37                     Congo, Rep.          COG               5260750 NA  NA
+## 38                      Costa Rica          CRI               4905769 NA  NA
+## 39                         Croatia          HRV               4125700 NA  NA
+## 40                            Cuba          CUB              11484636 NA  NA
+## 41                         Curacao          CUW                161014 NA  NA
+## 42                          Cyprus          CYP               1179551 NA  NA
+## 43                  Czech Republic          CZE              10591323 NA  NA
+## 44                         Denmark          DNK               5769603 NA  NA
+## 45                        Djibouti          DJI                956985 NA  NA
+## 46                        Dominica          DMA                 73925 NA  NA
+## 47              Dominican Republic          DOM              10766998 NA  NA
+## 48                         Ecuador          ECU              16624858 NA  NA
+## 49                     El Salvador          SLV               6377853 NA  NA
+## 50               Equatorial Guinea          GNQ               1267689 NA  NA
+## 51                         Estonia          EST               1315480 NA  NA
+## 52                        Eswatini          SWZ               1367254 NA  NA
+## 53                        Ethiopia          ETH             104957438 NA  NA
+## 54                  Fake Country 1          FC1               3000000 NA  NA
+## 55                  Fake Country 2          FC2               4000000 NA  NA
+## 56                   Faroe Islands          FRO                 49290 NA  NA
+## 57                            Fiji          FJI                905502 NA  NA
+## 58                         Finland          FIN               5511303 NA  NA
+## 59                French Polynesia          PYF                283007 NA  NA
+## 60                           Gabon          GAB               2025137 NA  NA
+## 61                     Gambia, The          GMB               2100568 NA  NA
+## 62                         Georgia          GEO               3717100 NA  NA
+## 63                       Gibraltar          GIB                 34571 NA  NA
+## 64                          Greece          GRC              10760421 NA  NA
+## 65                       Greenland          GRL                 56171 NA  NA
+## 66                         Grenada          GRD                107825 NA  NA
+## 67                            Guam          GUM                164229 NA  NA
+## 68                       Guatemala          GTM              16913503 NA  NA
+## 69                          Guinea          GIN              12717176 NA  NA
+## 70                   Guinea-Bissau          GNB               1861283 NA  NA
+## 71                          Guyana          GUY                777859 NA  NA
+## 72                           Haiti          HTI              10981229 NA  NA
+## 73                        Honduras          HND               9265067 NA  NA
+## 74            Hong Kong SAR, China          HKG               7391700 NA  NA
+## 75                         Hungary          HUN               9781127 NA  NA
+## 76                         Iceland          ISL                341284 NA  NA
+## 77                           India          IND            1339180127 NA  NA
+## 78                       Indonesia          IDN             263991379 NA  NA
+## 79                         Ireland          IRL               4813608 NA  NA
+## 80                     Isle of Man          IMN                 84287 NA  NA
+## 81                          Israel          ISR               8712400 NA  NA
+## 82                         Jamaica          JAM               2890299 NA  NA
+## 83                           Japan          JPN             126785797 NA  NA
+## 84                          Jordan          JOR               9702353 NA  NA
+## 85                      Kazakhstan          KAZ              18037646 NA  NA
+## 86                        Kiribati          KIR                116398 NA  NA
+## 87                          Kosovo          XKX               1830700 NA  NA
+## 88                          Kuwait          KWT               4136528 NA  NA
+## 89                 Kyrgyz Republic          KGZ               6201500 NA  NA
+## 90                         Lao PDR          LAO               6858160 NA  NA
+## 91                          Latvia          LVA               1940740 NA  NA
+## 92                         Lebanon          LBN               6082357 NA  NA
+## 93                         Lesotho          LSO               2233339 NA  NA
+## 94                         Liberia          LBR               4731906 NA  NA
+## 95                           Libya          LBY               6374616 NA  NA
+## 96                   Liechtenstein          LIE                 37922 NA  NA
+## 97                       Lithuania          LTU               2827721 NA  NA
+## 98                      Luxembourg          LUX                599449 NA  NA
+## 99                Macao SAR, China          MAC                622567 NA  NA
+## 100                 Macedonia, FYR          MKD               2083160 NA  NA
+## 101                         Malawi          MWI              18622104 NA  NA
+## 102                       Maldives          MDV                436330 NA  NA
+## 103                           Mali          MLI              18541980 NA  NA
+## 104                          Malta          MLT                465292 NA  NA
+## 105               Marshall Islands          MHL                 53127 NA  NA
+## 106                     Mauritania          MRT               4420184 NA  NA
+## 107                      Mauritius          MUS               1264613 NA  NA
+## 108                         Mexico          MEX             129163276 NA  NA
+## 109          Micronesia, Fed. Sts.          FSM                105544 NA  NA
+## 110                        Moldova          MDA               3549750 NA  NA
+## 111                         Monaco          MCO                 38695 NA  NA
+## 112                       Mongolia          MNG               3075647 NA  NA
+## 113                     Montenegro          MNE                622471 NA  NA
+## 114                        Namibia          NAM               2533794 NA  NA
+## 115                          Nauru          NRU                 13649 NA  NA
+## 116                    Netherlands          NLD              17132854 NA  NA
+## 117                  New Caledonia          NCL                280460 NA  NA
+## 118                    New Zealand          NZL               4793900 NA  NA
+## 119                      Nicaragua          NIC               6217581 NA  NA
+## 120                        Nigeria          NGA             190886311 NA  NA
+## 121       Northern Mariana Islands          MNP                 55144 NA  NA
+## 122                         Norway          NOR               5282223 NA  NA
+## 123                           Oman          OMN               4636262 NA  NA
+## 124    Pacific island small states          PSS               2419188 NA  NA
+## 125                       Pakistan          PAK             197015955 NA  NA
+## 126                          Palau          PLW                 21729 NA  NA
+## 127                         Panama          PAN               4098587 NA  NA
+## 128               Papua New Guinea          PNG               8251162 NA  NA
+## 129                       Paraguay          PRY               6811297 NA  NA
+## 130                    Philippines          PHL             104918090 NA  NA
+## 131                       Portugal          PRT              10293718 NA  NA
+## 132                    Puerto Rico          PRI               3337177 NA  NA
+## 133                          Qatar          QAT               2639211 NA  NA
+## 134                        Romania          ROU              19586539 NA  NA
+## 135             Russian Federation          RUS             144495044 NA  NA
+## 136                         Rwanda          RWA              12208407 NA  NA
+## 137                          Samoa          WSM                196440 NA  NA
+## 138                     San Marino          SMR                 33400 NA  NA
+## 139          Sao Tome and Principe          STP                204327 NA  NA
+## 140                        Senegal          SEN              15850567 NA  NA
+## 141                         Serbia          SRB               7022268 NA  NA
+## 142                     Seychelles          SYC                 95843 NA  NA
+## 143                   Sierra Leone          SLE               7557212 NA  NA
+## 144                      Singapore          SGP               5612253 NA  NA
+## 145      Sint Maarten (Dutch part)          SXM                 41109 NA  NA
+## 146                Slovak Republic          SVK               5439892 NA  NA
+## 147                       Slovenia          SVN               2066748 NA  NA
+## 148                Solomon Islands          SLB                611343 NA  NA
+## 149                        Somalia          SOM              14742523 NA  NA
+## 150                    South Sudan          SSD              12575714 NA  NA
+## 151            St. Kitts and Nevis          KNA                 55345 NA  NA
+## 152                      St. Lucia          LCA                178844 NA  NA
+## 153       St. Martin (French part)          MAF                 32125 NA  NA
+## 154 St. Vincent and the Grenadines          VCT                109897 NA  NA
+## 155                       Suriname          SUR                563402 NA  NA
+## 156                         Sweden          SWE              10067744 NA  NA
+## 157                    Switzerland          CHE               8466017 NA  NA
+## 158           Syrian Arab Republic          SYR              18269868 NA  NA
+## 159                     Tajikistan          TJK               8921343 NA  NA
+## 160                    Timor-Leste          TLS               1296311 NA  NA
+## 161                           Togo          TGO               7797694 NA  NA
+## 162                          Tonga          TON                108020 NA  NA
+## 163            Trinidad and Tobago          TTO               1369125 NA  NA
+## 164                        Tunisia          TUN              11532127 NA  NA
+## 165                   Turkmenistan          TKM               5758075 NA  NA
+## 166       Turks and Caicos Islands          TCA                 35446 NA  NA
+## 167                         Tuvalu          TUV                 11192 NA  NA
+## 168           United Arab Emirates          ARE               9400145 NA  NA
+## 169                  United States          USA             325719178 NA  NA
+## 170                        Uruguay          URY               3456750 NA  NA
+## 171                        Vanuatu          VUT                276244 NA  NA
+## 172          Virgin Islands (U.S.)          VIR                107268 NA  NA
+## 173             West Bank and Gaza          PSE               4684777 NA  NA
+## 174                         Zambia          ZMB              17094130 NA  NA
+## 175                       Zimbabwe          ZWE              16529904 NA  NA
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\#5)Create levels of income group from dataset "Countries region mapping" levels: Low, Lower mid, Upper mid, High}
+\NormalTok{Countriesregionmapping }\OtherTok{=} \FunctionTok{read.xlsx}\NormalTok{(}\StringTok{"Countries Region Mapping.xlsx"}\NormalTok{)}
+\NormalTok{df3}\OtherTok{=}\NormalTok{Countriesregionmapping}
+
+
+\NormalTok{low}\OtherTok{=}\FunctionTok{filter}\NormalTok{(Countriesregionmapping,IncomeGroup}\SpecialCharTok{==}\StringTok{"Low income"}\NormalTok{)}
+\NormalTok{low}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+##    Country.Code                     Region IncomeGroup
+## 1           AFG                 South Asia  Low income
+## 2           BDI         Sub-Saharan Africa  Low income
+## 3           BEN         Sub-Saharan Africa  Low income
+## 4           BFA         Sub-Saharan Africa  Low income
+## 5           CAF         Sub-Saharan Africa  Low income
+## 6           COD         Sub-Saharan Africa  Low income
+## 7           COM         Sub-Saharan Africa  Low income
+## 8           ERI         Sub-Saharan Africa  Low income
+## 9           ETH         Sub-Saharan Africa  Low income
+## 10          GIN         Sub-Saharan Africa  Low income
+## 11          GMB         Sub-Saharan Africa  Low income
+## 12          GNB         Sub-Saharan Africa  Low income
+## 13          HTI  Latin America & Caribbean  Low income
+## 14          LBR         Sub-Saharan Africa  Low income
+## 15          MDG         Sub-Saharan Africa  Low income
+## 16          MLI         Sub-Saharan Africa  Low income
+## 17          MOZ         Sub-Saharan Africa  Low income
+## 18          MWI         Sub-Saharan Africa  Low income
+## 19          NER         Sub-Saharan Africa  Low income
+## 20          NPL                 South Asia  Low income
+## 21          PRK        East Asia & Pacific  Low income
+## 22          RWA         Sub-Saharan Africa  Low income
+## 23          SEN         Sub-Saharan Africa  Low income
+## 24          SLE         Sub-Saharan Africa  Low income
+## 25          SOM         Sub-Saharan Africa  Low income
+## 26          SSD         Sub-Saharan Africa  Low income
+## 27          SYR Middle East & North Africa  Low income
+## 28          TCD         Sub-Saharan Africa  Low income
+## 29          TGO         Sub-Saharan Africa  Low income
+## 30          TJK      Europe & Central Asia  Low income
+## 31          TZA         Sub-Saharan Africa  Low income
+## 32          UGA         Sub-Saharan Africa  Low income
+## 33          YEM Middle East & North Africa  Low income
+## 34          ZWE         Sub-Saharan Africa  Low income
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{Countriesregionmapping}\SpecialCharTok{$}\NormalTok{IncomeGroup }\OtherTok{\textless{}{-}} \FunctionTok{factor}\NormalTok{(}
+\NormalTok{  Countriesregionmapping}\SpecialCharTok{$}\NormalTok{IncomeGroup,}
+  \AttributeTok{levels =} \FunctionTok{c}\NormalTok{(}\StringTok{"Low income"}\NormalTok{,}
+             \StringTok{"Lower middle income"}\NormalTok{,}
+             \StringTok{"Upper middle income"}\NormalTok{,}
+             \StringTok{"High income"}\NormalTok{),}
+  \AttributeTok{labels =} \FunctionTok{c}\NormalTok{(}\StringTok{"Low"}\NormalTok{, }\StringTok{"Lower mid"}\NormalTok{, }\StringTok{"Upper mid"}\NormalTok{, }\StringTok{"High"}\NormalTok{)}
+\NormalTok{)}
+
+
+
+\NormalTok{CountriesIndicator}\OtherTok{=}\FunctionTok{read.csv}\NormalTok{(}\StringTok{"Countries Indicators.csv"}\NormalTok{)}
+\NormalTok{df2}\OtherTok{=}\NormalTok{CountriesIndicator}
+
+
+\CommentTok{\#6) Merge the 3 datasets attached into 1 dataframe : "dfCountryMaster"}
+
+
+
+
+\NormalTok{dfCountryMaster }\OtherTok{\textless{}{-}} \FunctionTok{merge}\NormalTok{(}
+  \FunctionTok{merge}\NormalTok{(df1, df2, }\AttributeTok{by =} \StringTok{"Country.Code"}\NormalTok{, }\AttributeTok{all =} \ConstantTok{TRUE}\NormalTok{),}
+\NormalTok{  df3, }\AttributeTok{by =} \StringTok{"Country.Code"}\NormalTok{, }\AttributeTok{all =} \ConstantTok{TRUE}
+\NormalTok{)}
+
+\NormalTok{dfCountryMaster }\OtherTok{\textless{}{-}}\NormalTok{ dfCountryMaster[ , }\SpecialCharTok{!}\FunctionTok{grepl}\NormalTok{(}\StringTok{"\^{}X"}\NormalTok{, }\FunctionTok{names}\NormalTok{(dfCountryMaster))]}
+\NormalTok{dfCountryMaster }\OtherTok{\textless{}{-}} \FunctionTok{na.omit}\NormalTok{(dfCountryMaster)}
+\FunctionTok{options}\NormalTok{(}\AttributeTok{max.print =} \DecValTok{99999}\NormalTok{)}
+
+
+\NormalTok{dfCountryMaster}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+##     Country.Code                   Country.Name Total.Population.2017
+## 2            AFG                    Afghanistan              35530081
+## 3            AGO                         Angola              29784193
+## 4            ALB                        Albania               2873457
+## 5            AND                        Andorra                 76965
+## 7            ARE           United Arab Emirates               9400145
+## 8            ARG                      Argentina              44271041
+## 9            ARM                        Armenia               2930450
+## 11           ATG            Antigua and Barbuda                102012
+## 12           AUS                      Australia              24598933
+## 13           AUT                        Austria               8809212
+## 14           AZE                     Azerbaijan               9862429
+## 15           BDI                        Burundi              10864245
+## 16           BEL                        Belgium              11372068
+## 17           BEN                          Benin              11175692
+## 18           BFA                   Burkina Faso              19193382
+## 19           BGD                     Bangladesh             164669751
+## 20           BGR                       Bulgaria               7075991
+## 21           BHR                        Bahrain               1492584
+## 22           BHS                   Bahamas, The                395361
+## 23           BIH         Bosnia and Herzegovina               3507017
+## 24           BLR                        Belarus               9507875
+## 25           BLZ                         Belize                374681
+## 27           BOL                        Bolivia              11051600
+## 28           BRA                         Brazil             209288278
+## 29           BRB                       Barbados                285719
+## 30           BRN              Brunei Darussalam                428697
+## 31           BTN                         Bhutan                807610
+## 32           BWA                       Botswana               2291661
+## 33           CAF       Central African Republic               4659080
+## 34           CAN                         Canada              36708083
+## 36           CHE                    Switzerland               8466017
+## 38           CHL                          Chile              18054726
+## 39           CHN                          China            1386395000
+## 40           CIV                  Cote d'Ivoire              24294750
+## 41           CMR                       Cameroon              24053727
+## 42           COD               Congo, Dem. Rep.              81339988
+## 43           COG                    Congo, Rep.               5260750
+## 44           COL                       Colombia              49065615
+## 45           COM                        Comoros                813912
+## 46           CPV                     Cabo Verde                546388
+## 47           CRI                     Costa Rica               4905769
+## 49           CUB                           Cuba              11484636
+## 52           CYP                         Cyprus               1179551
+## 53           CZE                 Czech Republic              10591323
+## 54           DEU                        Germany              82695000
+## 55           DJI                       Djibouti                956985
+## 56           DMA                       Dominica                 73925
+## 57           DNK                        Denmark               5769603
+## 58           DOM             Dominican Republic              10766998
+## 59           DZA                        Algeria              41318142
+## 65           ECU                        Ecuador              16624858
+## 66           EGY               Egypt, Arab Rep.              97553151
+## 69           ESP                          Spain              46572028
+## 70           EST                        Estonia               1315480
+## 71           ETH                       Ethiopia             104957438
+## 76           FIN                        Finland               5511303
+## 77           FJI                           Fiji                905502
+## 78           FRA                         France              67118648
+## 80           FSM          Micronesia, Fed. Sts.                105544
+## 81           GAB                          Gabon               2025137
+## 82           GBR                 United Kingdom              66022273
+## 83           GEO                        Georgia               3717100
+## 84           GHA                          Ghana              28833629
+## 86           GIN                         Guinea              12717176
+## 87           GMB                    Gambia, The               2100568
+## 88           GNB                  Guinea-Bissau               1861283
+## 89           GNQ              Equatorial Guinea               1267689
+## 90           GRC                         Greece              10760421
+## 91           GRD                        Grenada                107825
+## 93           GTM                      Guatemala              16913503
+## 95           GUY                         Guyana                777859
+## 98           HND                       Honduras               9265067
+## 100          HRV                        Croatia               4125700
+## 101          HTI                          Haiti              10981229
+## 102          HUN                        Hungary               9781127
+## 103          IDN                      Indonesia             263991379
+## 105          IND                          India            1339180127
+## 106          IRL                        Ireland               4813608
+## 107          IRN             Iran, Islamic Rep.              81162788
+## 108          IRQ                           Iraq              38274618
+## 109          ISL                        Iceland                341284
+## 110          ISR                         Israel               8712400
+## 111          ITA                          Italy              60551416
+## 112          JAM                        Jamaica               2890299
+## 113          JOR                         Jordan               9702353
+## 114          JPN                          Japan             126785797
+## 115          KAZ                     Kazakhstan              18037646
+## 116          KEN                          Kenya              49699862
+## 117          KGZ                Kyrgyz Republic               6201500
+## 118          KHM                       Cambodia              16005373
+## 119          KIR                       Kiribati                116398
+## 120          KNA            St. Kitts and Nevis                 55345
+## 121          KOR                    Korea, Rep.              51466201
+## 122          KWT                         Kuwait               4136528
+## 124          LAO                        Lao PDR               6858160
+## 125          LBN                        Lebanon               6082357
+## 126          LBR                        Liberia               4731906
+## 127          LBY                          Libya               6374616
+## 128          LCA                      St. Lucia                178844
+## 133          LKA                      Sri Lanka              21444000
+## 136          LSO                        Lesotho               2233339
+## 138          LTU                      Lithuania               2827721
+## 139          LUX                     Luxembourg                599449
+## 140          LVA                         Latvia               1940740
+## 143          MAR                        Morocco              35739580
+## 145          MDA                        Moldova               3549750
+## 146          MDG                     Madagascar              25570895
+## 147          MDV                       Maldives                436330
+## 149          MEX                         Mexico             129163276
+## 150          MHL               Marshall Islands                 53127
+## 152          MKD                 Macedonia, FYR               2083160
+## 153          MLI                           Mali              18541980
+## 154          MLT                          Malta                465292
+## 155          MMR                        Myanmar              53370609
+## 157          MNE                     Montenegro                622471
+## 158          MNG                       Mongolia               3075647
+## 160          MOZ                     Mozambique              29668834
+## 161          MRT                     Mauritania               4420184
+## 162          MUS                      Mauritius               1264613
+## 163          MWI                         Malawi              18622104
+## 166          NAM                        Namibia               2533794
+## 168          NER                          Niger              21477348
+## 169          NGA                        Nigeria             190886311
+## 170          NIC                      Nicaragua               6217581
+## 171          NLD                    Netherlands              17132854
+## 172          NOR                         Norway               5282223
+## 173          NPL                          Nepal              29304998
+## 174          NRU                          Nauru                 13649
+## 175          NZL                    New Zealand               4793900
+## 177          OMN                           Oman               4636262
+## 179          PAK                       Pakistan             197015955
+## 180          PAN                         Panama               4098587
+## 181          PER                           Peru              32165485
+## 182          PHL                    Philippines             104918090
+## 183          PLW                          Palau                 21729
+## 184          PNG               Papua New Guinea               8251162
+## 185          POL                         Poland              37975841
+## 189          PRT                       Portugal              10293718
+## 190          PRY                       Paraguay               6811297
+## 191          PSE             West Bank and Gaza               4684777
+## 195          QAT                          Qatar               2639211
+## 196          ROU                        Romania              19586539
+## 197          RUS             Russian Federation             144495044
+## 198          RWA                         Rwanda              12208407
+## 200          SAU                   Saudi Arabia              32938213
+## 201          SDN                          Sudan              40533330
+## 202          SEN                        Senegal              15850567
+## 203          SGP                      Singapore               5612253
+## 204          SLB                Solomon Islands                611343
+## 205          SLE                   Sierra Leone               7557212
+## 206          SLV                    El Salvador               6377853
+## 207          SMR                     San Marino                 33400
+## 208          SOM                        Somalia              14742523
+## 209          SRB                         Serbia               7022268
+## 214          STP          Sao Tome and Principe                204327
+## 215          SUR                       Suriname                563402
+## 216          SVK                Slovak Republic               5439892
+## 217          SVN                       Slovenia               2066748
+## 218          SWE                         Sweden              10067744
+## 219          SWZ                       Eswatini               1367254
+## 221          SYC                     Seychelles                 95843
+## 224          TCD                           Chad              14899994
+## 227          TGO                           Togo               7797694
+## 228          THA                       Thailand              69037513
+## 229          TJK                     Tajikistan               8921343
+## 230          TKM                   Turkmenistan               5758075
+## 232          TLS                    Timor-Leste               1296311
+## 234          TON                          Tonga                108020
+## 237          TTO            Trinidad and Tobago               1369125
+## 238          TUN                        Tunisia              11532127
+## 239          TUR                         Turkey              80745020
+## 240          TUV                         Tuvalu                 11192
+## 241          TZA                       Tanzania              57310019
+## 242          UGA                         Uganda              42862958
+## 243          UKR                        Ukraine              44831159
+## 245          URY                        Uruguay               3456750
+## 246          USA                  United States             325719178
+## 247          UZB                     Uzbekistan              32387200
+## 248          VCT St. Vincent and the Grenadines                109897
+## 252          VNM                        Vietnam              95540800
+## 253          VUT                        Vanuatu                276244
+## 255          WSM                          Samoa                196440
+## 257          YEM                    Yemen, Rep.              28250420
+## 258          ZAF                   South Africa              56717156
+## 259          ZMB                         Zambia              17094130
+## 260          ZWE                       Zimbabwe              16529904
+##     GDP.per.capita.2017 Under.5.Mortality.Rate.2017                     Region
+## 2           550.0684588                        67.9                 South Asia
+## 3          4,100.289786                        81.1         Sub-Saharan Africa
+## 4          4,537.579056                         8.8      Europe & Central Asia
+## 5          39,146.54884                         3.3      Europe & Central Asia
+## 7          40,698.84934                         9.1 Middle East & North Africa
+## 8          14,398.35877                        10.4  Latin America & Caribbean
+## 9           3,936.79832                        12.6      Europe & Central Asia
+## 11         14,803.01093                         7.4  Latin America & Caribbean
+## 12         53,799.93809                         3.5        East Asia & Pacific
+## 13         47,290.91165                         3.6      Europe & Central Asia
+## 14          4,131.61831                        23.0      Europe & Central Asia
+## 15          292.0052103                        61.2         Sub-Saharan Africa
+## 16         43,323.80734                         3.8      Europe & Central Asia
+## 17          827.3936794                        98.3         Sub-Saharan Africa
+## 18          642.0371483                        81.2         Sub-Saharan Africa
+## 19          1,516.51327                        32.4                 South Asia
+## 20         8,227.960406                         7.5      Europe & Central Asia
+## 21          23,655.0356                         7.3 Middle East & North Africa
+## 22         30,762.01244                         7.2  Latin America & Caribbean
+## 23         5,148.208517                         5.7      Europe & Central Asia
+## 24         5,727.511718                         3.7      Europe & Central Asia
+## 25         4,971.201636                        14.2  Latin America & Caribbean
+## 27         3,393.955818                        34.9  Latin America & Caribbean
+## 28         9,821.407686                        14.8  Latin America & Caribbean
+## 29         16,356.98011                        12.4  Latin America & Caribbean
+## 30          28,290.5852                        10.5        East Asia & Pacific
+## 31         3,130.233543                        30.8                 South Asia
+## 32         7,595.611141                        37.6         Sub-Saharan Africa
+## 33           418.411287                       121.5         Sub-Saharan Africa
+## 34         45,032.11991                         5.1              North America
+## 36         80,189.69686                         4.2      Europe & Central Asia
+## 38          15,346.4497                         7.4  Latin America & Caribbean
+## 39         8,826.994096                         9.3        East Asia & Pacific
+## 40         1,537.504031                        88.8         Sub-Saharan Africa
+## 41         1,451.865747                        84.0         Sub-Saharan Africa
+## 42          462.7795441                        91.1         Sub-Saharan Africa
+## 43         1,654.010322                        47.5         Sub-Saharan Africa
+## 44         6,408.920012                        14.7  Latin America & Caribbean
+## 45         1,312.333925                        69.0         Sub-Saharan Africa
+## 46         3,244.409561                        17.4         Sub-Saharan Africa
+## 47         11,677.26904                         9.0  Latin America & Caribbean
+## 49         8,433.092699                         5.4  Latin America & Caribbean
+## 52         25,233.57098                         2.7      Europe & Central Asia
+## 53         20,368.13856                         3.3      Europe & Central Asia
+## 54         44,469.90906                         3.7      Europe & Central Asia
+## 55         1,927.589706                        61.7 Middle East & North Africa
+## 56         6,719.337166                        34.0  Latin America & Caribbean
+## 57          56,307.5083                         4.3      Europe & Central Asia
+## 58         7,052.258839                        29.9  Latin America & Caribbean
+## 59         4,055.247211                        24.0 Middle East & North Africa
+## 65         6,273.488892                        14.5  Latin America & Caribbean
+## 66         2,412.727082                        22.1 Middle East & North Africa
+## 69         28,156.81584                         3.1      Europe & Central Asia
+## 70         19,704.65504                         2.7      Europe & Central Asia
+## 71          767.5634778                        58.5         Sub-Saharan Africa
+## 76         45,703.32787                         2.3      Europe & Central Asia
+## 77         5,589.388833                        25.3        East Asia & Pacific
+## 78         38,476.65864                         4.2      Europe & Central Asia
+## 80         3,187.556848                        32.2        East Asia & Pacific
+## 81         7,413.795207                        48.3         Sub-Saharan Africa
+## 82         39,720.44343                         4.3      Europe & Central Asia
+## 83         4,057.286081                        10.8      Europe & Central Asia
+## 84         2,046.109986                        49.3         Sub-Saharan Africa
+## 86          823.4937155                        85.7         Sub-Saharan Africa
+## 87           709.077158                        63.6         Sub-Saharan Africa
+## 88          723.6094119                        84.2         Sub-Saharan Africa
+## 89         9,697.630234                        89.6         Sub-Saharan Africa
+## 90         18,613.42387                         5.3      Europe & Central Asia
+## 91         10,451.02988                        16.7  Latin America & Caribbean
+## 93         4,470.989572                        27.6  Latin America & Caribbean
+## 95         4,655.144448                        31.3  Latin America & Caribbean
+## 98         2,480.125929                        18.2  Latin America & Caribbean
+## 100        13,382.71985                         4.6      Europe & Central Asia
+## 101         765.6839246                        71.7  Latin America & Caribbean
+## 102        14,224.84646                         4.5      Europe & Central Asia
+## 103        3,846.864323                        25.4        East Asia & Pacific
+## 105        1,942.097401                        39.4                 South Asia
+## 106        69,330.69015                         3.5      Europe & Central Asia
+## 107        5,593.853783                        14.9 Middle East & North Africa
+## 108        5,017.968065                        30.4 Middle East & North Africa
+## 109        70,056.87339                         2.1      Europe & Central Asia
+## 110        40,270.25135                         3.6 Middle East & North Africa
+## 111        31,952.97592                         3.4      Europe & Central Asia
+## 112        5,114.041081                        15.2  Latin America & Caribbean
+## 113        4,129.751664                        17.0 Middle East & North Africa
+## 114        38,428.09732                         2.6        East Asia & Pacific
+## 115        9,030.383889                        10.0      Europe & Central Asia
+## 116        1,594.834926                        45.6         Sub-Saharan Africa
+## 117        1,219.824048                        20.0      Europe & Central Asia
+## 118        1,384.423187                        29.2        East Asia & Pacific
+## 119         1,594.29287                        54.6        East Asia & Pacific
+## 120        17,924.06546                        13.7  Latin America & Caribbean
+## 121        29,742.83886                         3.3        East Asia & Pacific
+## 122        29,040.36371                         8.1 Middle East & North Africa
+## 124        2,457.377414                        63.4        East Asia & Pacific
+## 125        8,808.589448                         7.8 Middle East & North Africa
+## 126         694.3195828                        74.7         Sub-Saharan Africa
+## 127        5,978.042926                        12.4 Middle East & North Africa
+## 128        9,715.194786                        16.6  Latin America & Caribbean
+## 133        4,073.736519                         8.8                 South Asia
+## 136        1,154.444246                        85.9         Sub-Saharan Africa
+## 138         16,680.6781                         4.3      Europe & Central Asia
+## 139       1,04,103.0367                         2.6      Europe & Central Asia
+## 140        15,594.28602                         4.2      Europe & Central Asia
+## 143        3,007.242877                        23.3 Middle East & North Africa
+## 145        2,289.877719                        15.5      Europe & Central Asia
+## 146         449.7223819                        44.2         Sub-Saharan Africa
+## 147        11,151.06921                         7.9                 South Asia
+## 149        8,910.333177                        13.4  Latin America & Caribbean
+## 150        3,843.119884                        34.0        East Asia & Pacific
+## 152        5,414.614823                        13.7      Europe & Central Asia
+## 153         827.0064008                       106.0         Sub-Saharan Africa
+## 154        26,903.82452                         6.4 Middle East & North Africa
+## 155        1,256.660675                        48.6        East Asia & Pacific
+## 157         7,782.83979                         3.5      Europe & Central Asia
+## 158        3,717.473389                        17.2        East Asia & Pacific
+## 160         426.2219619                        72.4         Sub-Saharan Africa
+## 161        1,136.764591                        79.0         Sub-Saharan Africa
+## 162        10,490.50397                        13.1         Sub-Saharan Africa
+## 163         338.4844303                        55.4         Sub-Saharan Africa
+## 166        5,230.771726                        44.2         Sub-Saharan Africa
+## 168         378.0592523                        84.5         Sub-Saharan Africa
+## 169        1,968.425523                       100.2         Sub-Saharan Africa
+## 170        2,221.806445                        17.2  Latin America & Caribbean
+## 171        48,223.15549                         3.9      Europe & Central Asia
+## 172        75,504.56626                         2.6      Europe & Central Asia
+## 173         849.0110426                        33.7                 South Asia
+## 174        8,343.827999                        33.0        East Asia & Pacific
+## 175        42,940.57829                         5.3        East Asia & Pacific
+## 177        15,668.36663                        11.3 Middle East & North Africa
+## 179        1,547.853414                        74.9                 South Asia
+## 180        15,196.39734                        16.1  Latin America & Caribbean
+## 181        6,571.928645                        15.0  Latin America & Caribbean
+## 182        2,988.952703                        28.1        East Asia & Pacific
+## 183        13,338.09655                        15.3        East Asia & Pacific
+## 184        2,488.899697                        53.4        East Asia & Pacific
+## 185        13,863.17788                         4.7      Europe & Central Asia
+## 189        21,136.29721                         3.7      Europe & Central Asia
+## 190        5,823.766137                        21.0  Latin America & Caribbean
+## 191        3,094.725747                        20.9 Middle East & North Africa
+## 195        63,249.42243                         7.6 Middle East & North Africa
+## 196        10,817.83379                         7.8      Europe & Central Asia
+## 197        10,743.09659                         7.6      Europe & Central Asia
+## 198         748.2920943                        37.9         Sub-Saharan Africa
+## 200        20,849.29137                         7.4 Middle East & North Africa
+## 201        2,898.549346                        63.2         Sub-Saharan Africa
+## 202        1,329.304228                        45.4         Sub-Saharan Africa
+## 203        57,714.29663                         2.8        East Asia & Pacific
+## 204        2,132.115068                        20.6        East Asia & Pacific
+## 205         499.5291033                       110.5         Sub-Saharan Africa
+## 206        3,889.308769                        14.5  Latin America & Caribbean
+## 207        48,888.02517                         2.2      Europe & Central Asia
+## 208         478.3441749                       127.2         Sub-Saharan Africa
+## 209        5,900.038108                         5.7      Europe & Central Asia
+## 214        1,921.284473                        32.4         Sub-Saharan Africa
+## 215        5,317.389539                        19.6  Latin America & Caribbean
+## 216        17,604.95098                         5.6      Europe & Central Asia
+## 217        23,597.29173                         2.1      Europe & Central Asia
+## 218        53,442.00828                         2.8      Europe & Central Asia
+## 219        3,242.751065                        53.9         Sub-Saharan Africa
+## 221        15,629.30594                        14.2         Sub-Saharan Africa
+## 224         662.5001146                       123.2         Sub-Saharan Africa
+## 227         610.1517301                        72.9         Sub-Saharan Africa
+## 228        6,595.004125                         9.5        East Asia & Pacific
+## 229         801.0508713                        33.6      Europe & Central Asia
+## 230        6,586.625863                        47.3      Europe & Central Asia
+## 232        2,279.253204                        47.6        East Asia & Pacific
+## 234        3,959.079757                        16.0        East Asia & Pacific
+## 237        16,126.37095                        26.1  Latin America & Caribbean
+## 238         3,464.41689                        13.0 Middle East & North Africa
+## 239        10,546.15256                        11.6      Europe & Central Asia
+## 240        3,549.974741                        24.9        East Asia & Pacific
+## 241          936.330768                        54.0         Sub-Saharan Africa
+## 242         606.4684535                        49.0         Sub-Saharan Africa
+## 243        2,639.824326                         8.8      Europe & Central Asia
+## 245        16,245.59837                         8.2  Latin America & Caribbean
+## 246        59,531.66196                         6.6              North America
+## 247        1,533.852038                        22.5      Europe & Central Asia
+## 248        7,145.076837                        16.2  Latin America & Caribbean
+## 252        2,342.244003                        20.9        East Asia & Pacific
+## 253        3,123.614591                        26.9        East Asia & Pacific
+## 255        4,280.838915                        16.5        East Asia & Pacific
+## 257        1,106.803906                        55.4 Middle East & North Africa
+## 258        6,151.077955                        37.1         Sub-Saharan Africa
+## 259        1,513.276316                        60.0         Sub-Saharan Africa
+## 260        1,333.395663                        50.3         Sub-Saharan Africa
+##             IncomeGroup
+## 2            Low income
+## 3   Lower middle income
+## 4   Upper middle income
+## 5           High income
+## 7           High income
+## 8           High income
+## 9   Upper middle income
+## 11          High income
+## 12          High income
+## 13          High income
+## 14  Upper middle income
+## 15           Low income
+## 16          High income
+## 17           Low income
+## 18           Low income
+## 19  Lower middle income
+## 20  Upper middle income
+## 21          High income
+## 22          High income
+## 23  Upper middle income
+## 24  Upper middle income
+## 25  Upper middle income
+## 27  Lower middle income
+## 28  Upper middle income
+## 29          High income
+## 30          High income
+## 31  Lower middle income
+## 32  Upper middle income
+## 33           Low income
+## 34          High income
+## 36          High income
+## 38          High income
+## 39  Upper middle income
+## 40  Lower middle income
+## 41  Lower middle income
+## 42           Low income
+## 43  Lower middle income
+## 44  Upper middle income
+## 45           Low income
+## 46  Lower middle income
+## 47  Upper middle income
+## 49  Upper middle income
+## 52          High income
+## 53          High income
+## 54          High income
+## 55  Lower middle income
+## 56  Upper middle income
+## 57          High income
+## 58  Upper middle income
+## 59  Upper middle income
+## 65  Upper middle income
+## 66  Lower middle income
+## 69          High income
+## 70          High income
+## 71           Low income
+## 76          High income
+## 77  Upper middle income
+## 78          High income
+## 80  Lower middle income
+## 81  Upper middle income
+## 82          High income
+## 83  Lower middle income
+## 84  Lower middle income
+## 86           Low income
+## 87           Low income
+## 88           Low income
+## 89  Upper middle income
+## 90          High income
+## 91  Upper middle income
+## 93  Upper middle income
+## 95  Upper middle income
+## 98  Lower middle income
+## 100         High income
+## 101          Low income
+## 102         High income
+## 103 Lower middle income
+## 105 Lower middle income
+## 106         High income
+## 107 Upper middle income
+## 108 Upper middle income
+## 109         High income
+## 110         High income
+## 111         High income
+## 112 Upper middle income
+## 113 Upper middle income
+## 114         High income
+## 115 Upper middle income
+## 116 Lower middle income
+## 117 Lower middle income
+## 118 Lower middle income
+## 119 Lower middle income
+## 120         High income
+## 121         High income
+## 122         High income
+## 124 Lower middle income
+## 125 Upper middle income
+## 126          Low income
+## 127 Upper middle income
+## 128 Upper middle income
+## 133 Lower middle income
+## 136 Lower middle income
+## 138         High income
+## 139         High income
+## 140         High income
+## 143 Lower middle income
+## 145 Lower middle income
+## 146          Low income
+## 147 Upper middle income
+## 149 Upper middle income
+## 150 Upper middle income
+## 152 Upper middle income
+## 153          Low income
+## 154         High income
+## 155 Lower middle income
+## 157 Upper middle income
+## 158 Lower middle income
+## 160          Low income
+## 161 Lower middle income
+## 162 Upper middle income
+## 163          Low income
+## 166 Upper middle income
+## 168          Low income
+## 169 Lower middle income
+## 170 Lower middle income
+## 171         High income
+## 172         High income
+## 173          Low income
+## 174 Upper middle income
+## 175         High income
+## 177         High income
+## 179 Lower middle income
+## 180         High income
+## 181 Upper middle income
+## 182 Lower middle income
+## 183         High income
+## 184 Lower middle income
+## 185         High income
+## 189         High income
+## 190 Upper middle income
+## 191 Lower middle income
+## 195         High income
+## 196 Upper middle income
+## 197 Upper middle income
+## 198          Low income
+## 200         High income
+## 201 Lower middle income
+## 202          Low income
+## 203         High income
+## 204 Lower middle income
+## 205          Low income
+## 206 Lower middle income
+## 207         High income
+## 208          Low income
+## 209 Upper middle income
+## 214 Lower middle income
+## 215 Upper middle income
+## 216         High income
+## 217         High income
+## 218         High income
+## 219 Lower middle income
+## 221         High income
+## 224          Low income
+## 227          Low income
+## 228 Upper middle income
+## 229          Low income
+## 230 Upper middle income
+## 232 Lower middle income
+## 234 Upper middle income
+## 237         High income
+## 238 Lower middle income
+## 239 Upper middle income
+## 240 Upper middle income
+## 241          Low income
+## 242          Low income
+## 243 Lower middle income
+## 245         High income
+## 246         High income
+## 247 Lower middle income
+## 248 Upper middle income
+## 252 Lower middle income
+## 253 Lower middle income
+## 255 Upper middle income
+## 257          Low income
+## 258 Upper middle income
+## 259 Lower middle income
+## 260          Low income
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# 7. Summarize dfCountryMaster countries by region.}
+\NormalTok{summarise\_region }\OtherTok{\textless{}{-}}\NormalTok{ dfCountryMaster }\SpecialCharTok{\%\textgreater{}\%} \FunctionTok{group\_by}\NormalTok{(Region) }\SpecialCharTok{\%\textgreater{}\%} \FunctionTok{summarise}\NormalTok{(}\AttributeTok{country\_count=}\FunctionTok{n\_distinct}\NormalTok{(Country.Name))}
+\NormalTok{summarise\_region}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## # A tibble: 7 x 2
+##   Region                     country_count
+##   <chr>                              <int>
+## 1 East Asia & Pacific                   28
+## 2 Europe & Central Asia                 50
+## 3 Latin America & Caribbean             32
+## 4 Middle East & North Africa            20
+## 5 North America                          2
+## 6 South Asia                             8
+## 7 Sub-Saharan Africa                    46
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# 8. Summarize dfCountryMaster countries by region and income group.}
+\NormalTok{summarise\_by\_region\_income }\OtherTok{\textless{}{-}}\NormalTok{ dfCountryMaster }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{group\_by}\NormalTok{(Region, IncomeGroup) }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{summarise}\NormalTok{(}
+    \AttributeTok{country\_count =} \FunctionTok{n\_distinct}\NormalTok{(Country.Name),}
+\NormalTok{  )}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## `summarise()` has grouped output by 'Region'. You can override using the
+## `.groups` argument.
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{print}\NormalTok{(summarise\_by\_region\_income, }\AttributeTok{n =} \ConstantTok{Inf}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## # A tibble: 23 x 3
+## # Groups:   Region [7]
+##    Region                     IncomeGroup         country_count
+##    <chr>                      <chr>                       <int>
+##  1 East Asia & Pacific        High income                     7
+##  2 East Asia & Pacific        Lower middle income            13
+##  3 East Asia & Pacific        Upper middle income             8
+##  4 Europe & Central Asia      High income                    30
+##  5 Europe & Central Asia      Low income                      1
+##  6 Europe & Central Asia      Lower middle income             5
+##  7 Europe & Central Asia      Upper middle income            14
+##  8 Latin America & Caribbean  High income                     9
+##  9 Latin America & Caribbean  Low income                      1
+## 10 Latin America & Caribbean  Lower middle income             4
+## 11 Latin America & Caribbean  Upper middle income            18
+## 12 Middle East & North Africa High income                     8
+## 13 Middle East & North Africa Low income                      1
+## 14 Middle East & North Africa Lower middle income             5
+## 15 Middle East & North Africa Upper middle income             6
+## 16 North America              High income                     2
+## 17 South Asia                 Low income                      2
+## 18 South Asia                 Lower middle income             5
+## 19 South Asia                 Upper middle income             1
+## 20 Sub-Saharan Africa         High income                     1
+## 21 Sub-Saharan Africa         Low income                     25
+## 22 Sub-Saharan Africa         Lower middle income            14
+## 23 Sub-Saharan Africa         Upper middle income             6
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\#9Summarize dfCountryMaster countries by region. Result to have the following columns in it.}
+\NormalTok{df\_summary }\OtherTok{\textless{}{-}}\NormalTok{ dfCountryMaster }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{group\_by}\NormalTok{(Region) }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{summarise}\NormalTok{(}
+    \AttributeTok{number\_of\_countries =} \FunctionTok{n\_distinct}\NormalTok{(Country.Name),}
+    \AttributeTok{total\_population\_millions =} \FunctionTok{sum}\NormalTok{(Total.Population}\FloatTok{.2017}\NormalTok{, }\AttributeTok{na.rm =} \ConstantTok{TRUE}\NormalTok{),}
+    \AttributeTok{avg\_gdp\_per\_capita =} \FunctionTok{mean}\NormalTok{(GDP.per.capita}\FloatTok{.2017}\NormalTok{, }\AttributeTok{na.rm =} \ConstantTok{TRUE}\NormalTok{),}
+    \AttributeTok{countries\_low\_income =} \FunctionTok{sum}\NormalTok{(IncomeGroup }\SpecialCharTok{==} \StringTok{"Low income"}\NormalTok{, }\AttributeTok{na.rm =} \ConstantTok{TRUE}\NormalTok{),}
+    \AttributeTok{median\_gdp\_per\_capita =} \FunctionTok{median}\NormalTok{(GDP.per.capita}\FloatTok{.2017}\NormalTok{, }\AttributeTok{na.rm =} \ConstantTok{TRUE}\NormalTok{),}
+    \AttributeTok{min\_under5\_mortality =} \FunctionTok{min}\NormalTok{(Under.}\FloatTok{5.}\NormalTok{Mortality.Rate}\FloatTok{.2017}\NormalTok{, }\AttributeTok{na.rm =} \ConstantTok{TRUE}\NormalTok{),}
+    \AttributeTok{max\_under5\_mortality =} \FunctionTok{max}\NormalTok{(Under.}\FloatTok{5.}\NormalTok{Mortality.Rate}\FloatTok{.2017}\NormalTok{, }\AttributeTok{na.rm =} \ConstantTok{TRUE}\NormalTok{),}
+\NormalTok{  )}
+\FunctionTok{print}\NormalTok{(df\_summary, }\AttributeTok{n =} \ConstantTok{Inf}\NormalTok{, }\AttributeTok{width =} \ConstantTok{Inf}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## # A tibble: 7 x 8
+##   Region                     number_of_countries total_population_millions
+##   <chr>                                    <int>                     <dbl>
+## 1 East Asia & Pacific                         28                2224845013
+## 2 Europe & Central Asia                       50                 913248851
+## 3 Latin America & Caribbean                   32                 608248443
+## 4 Middle East & North Africa                  20                 426052549
+## 5 North America                                2                 362427261
+## 6 South Asia                                   8                1788388852
+## 7 Sub-Saharan Africa                          46                1043463176
+##   avg_gdp_per_capita countries_low_income median_gdp_per_capita
+##                <dbl>                <int>                 <dbl>
+## 1                 NA                    0                    NA
+## 2                 NA                    1                    NA
+## 3                 NA                    1                    NA
+## 4                 NA                    1                    NA
+## 5                 NA                    0                    NA
+## 6                 NA                    2                    NA
+## 7                 NA                   25                    NA
+##   min_under5_mortality max_under5_mortality
+##                  <dbl>                <dbl>
+## 1                  2.6                 63.4
+## 2                  2.1                 47.3
+## 3                  5.4                 71.7
+## 4                  3.6                 61.7
+## 5                  5.1                  6.6
+## 6                  7.9                 74.9
+## 7                 13.1                127.
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# 10. Write the above result in csv.}
+\FunctionTok{write.csv}\NormalTok{(df\_summary, }\StringTok{"summary.csv"}\NormalTok{)}
+\FunctionTok{print}\NormalTok{(df\_summary, }\AttributeTok{n =} \ConstantTok{Inf}\NormalTok{, }\AttributeTok{width =} \ConstantTok{Inf}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## # A tibble: 7 x 8
+##   Region                     number_of_countries total_population_millions
+##   <chr>                                    <int>                     <dbl>
+## 1 East Asia & Pacific                         28                2224845013
+## 2 Europe & Central Asia                       50                 913248851
+## 3 Latin America & Caribbean                   32                 608248443
+## 4 Middle East & North Africa                  20                 426052549
+## 5 North America                                2                 362427261
+## 6 South Asia                                   8                1788388852
+## 7 Sub-Saharan Africa                          46                1043463176
+##   avg_gdp_per_capita countries_low_income median_gdp_per_capita
+##                <dbl>                <int>                 <dbl>
+## 1                 NA                    0                    NA
+## 2                 NA                    1                    NA
+## 3                 NA                    1                    NA
+## 4                 NA                    1                    NA
+## 5                 NA                    0                    NA
+## 6                 NA                    2                    NA
+## 7                 NA                   25                    NA
+##   min_under5_mortality max_under5_mortality
+##                  <dbl>                <dbl>
+## 1                  2.6                 63.4
+## 2                  2.1                 47.3
+## 3                  5.4                 71.7
+## 4                  3.6                 61.7
+## 5                  5.1                  6.6
+## 6                  7.9                 74.9
+## 7                 13.1                127.
+\end{verbatim}
+
+\subsection{Including Plots}\label{including-plots}
+
+You can also embed plots, for example:
+
+\pandocbounded{\includegraphics[keepaspectratio]{R_POC_2_files/figure-latex/pressure-1.pdf}}
+\pandocbounded{\includegraphics[keepaspectratio]{R_POC_2_files/figure-latex/pressure-2.pdf}}
+\pandocbounded{\includegraphics[keepaspectratio]{R_POC_2_files/figure-latex/pressure-3.pdf}}
+\pandocbounded{\includegraphics[keepaspectratio]{R_POC_2_files/figure-latex/pressure-4.pdf}}
+\pandocbounded{\includegraphics[keepaspectratio]{R_POC_2_files/figure-latex/pressure-5.pdf}}
+
+Note that the \texttt{echo\ =\ FALSE} parameter was added to the code
+chunk to prevent printing of the R code that generated the plot.
+
+\end{document}
